@@ -1,0 +1,2 @@
+# Repository checks only; these are not server runtime dependencies.
+pre-commit==4.5.1

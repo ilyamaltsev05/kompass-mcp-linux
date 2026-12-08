@@ -1,0 +1,3 @@
+config:
+  # Russian prose, tables and SDK links do not benefit from a hard column limit.
+  MD013: false
