@@ -1,0 +1,14 @@
+@startuml
+top to bottom direction
+skinparam componentStyle uml2
+skinparam shadowing false
+
+component "MCP Server" as Server
+component "ITool" as Tool <<abstract>>
+component "DrawCircleTool" as Circle
+component "DocumentSaveTool" as Save
+
+Server ..> Tool
+Tool <|.. Circle
+Tool <|.. Save
+@enduml
