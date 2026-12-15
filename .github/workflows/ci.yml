@@ -34,7 +34,7 @@ jobs:
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
       - name: Build tools and stub driver
         run: cmake --build build --parallel 2
-      - name: Run tests without KOMPAS
+      - name: Run unit and HTTP tests without KOMPAS
         run: ctest --test-dir build --output-on-failure
       - name: Run clang-tidy
         run: python scripts/check_cpp.py tidy --build-dir build

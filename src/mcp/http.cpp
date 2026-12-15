@@ -77,8 +77,12 @@ struct HttpServer::Impl {
     server.set_read_timeout(5, 0);
     server.set_write_timeout(10, 0);
     server.set_pre_routing_handler([this](const httplib::Request &req, httplib::Response &res) {
-      if (req.headers.count("Origin") > 1 || req.headers.count("Host") != 1 ||
-          req.headers.count("MCP-Protocol-Version") > 1 || req.headers.count("Content-Type") > 1) {
+      if (req.headers.count("Origin") > 1) {
+        failure(res, 403, -32600, "Повтор Origin не допускается.");
+        return httplib::Server::HandlerResponse::Handled;
+      }
+      if (req.headers.count("Host") != 1 || req.headers.count("MCP-Protocol-Version") > 1 ||
+          req.headers.count("Content-Type") > 1) {
         failure(res, 400, -32600, "Повтор или отсутствие обязательного HTTP-заголовка.");
         return httplib::Server::HandlerResponse::Handled;
       }

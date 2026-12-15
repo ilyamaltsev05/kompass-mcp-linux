@@ -87,3 +87,17 @@ if(BUILD_TESTING)
   target_link_libraries(server_test_driver PRIVATE kompass_tools)
   target_compile_options(server_test_driver PRIVATE -Wall -Wextra -Wpedantic -Werror)
 endif()
+
+if(BUILD_TESTING)
+  add_executable(http_test_driver tests/http_driver.cpp)
+  target_link_libraries(http_test_driver PRIVATE kompass_http)
+  target_compile_options(http_test_driver PRIVATE -Wall -Wextra -Wpedantic -Werror)
+  add_test(NAME http-integration COMMAND "${Python3_EXECUTABLE}" -m pytest -q
+    "${CMAKE_CURRENT_SOURCE_DIR}/integration" --server=$<TARGET_FILE:http_test_driver>
+    --production-server=$<TARGET_FILE:kompass_mcp>)
+  set_tests_properties(http-integration PROPERTIES TIMEOUT 90)
+endif()
+if(BUILD_TESTING)
+  set_tests_properties(core tools PROPERTIES LABELS unit)
+  set_tests_properties(transport-prototype http-integration PROPERTIES LABELS http)
+endif()
