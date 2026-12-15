@@ -1,0 +1,8 @@
+#pragma once
+#include <nlohmann/json.hpp>
+namespace kompass {
+inline const nlohmann::json& schema_catalog() {
+  static const auto catalog = nlohmann::json::parse(R"schema(@SCHEMA_CATALOG@)schema");
+  return catalog;
+}
+}

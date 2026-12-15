@@ -30,3 +30,9 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Run repository checks
         run: pre-commit run --all-files --show-diff-on-failure
+      - name: Configure C++ without KOMPAS
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+      - name: Build tools and stub driver
+        run: cmake --build build --parallel 2
+      - name: Run tests without KOMPAS
+        run: ctest --test-dir build --output-on-failure
