@@ -54,3 +54,25 @@ if(BUILD_TESTING)
   add_test(NAME tools COMMAND "${Python3_EXECUTABLE}" -m pytest -q
     "${CMAKE_CURRENT_SOURCE_DIR}/tests" --driver=$<TARGET_FILE:tool_test_driver>)
 endif()
+
+# Selected transport libraries (#28): no MCP SDK or SDK-specific CAD code here.
+FetchContent_Declare(cpp_httplib
+  URL https://codeload.github.com/yhirose/cpp-httplib/tar.gz/refs/tags/v0.28.0
+  URL_HASH SHA256=ccb32f9832c906d571f61794f453223dbb724ba738265551e3cd28ca325b529d
+  SOURCE_SUBDIR unused)
+FetchContent_MakeAvailable(cpp_httplib)
+find_package(Threads REQUIRED)
+add_library(kompass_http STATIC src/mcp/http.cpp)
+target_include_directories(kompass_http PUBLIC include)
+target_include_directories(kompass_http SYSTEM PRIVATE "${cpp_httplib_SOURCE_DIR}")
+target_link_libraries(kompass_http PUBLIC kompass_tools Threads::Threads)
+target_compile_options(kompass_http PRIVATE -Wall -Wextra -Wpedantic -Werror)
+if(BUILD_TESTING)
+  add_library(mcp_transport_probe SHARED prototypes/probe.cpp)
+  target_link_libraries(mcp_transport_probe PRIVATE kompass_http)
+  add_executable(transport_probe prototypes/main.cpp)
+  target_link_libraries(transport_probe PRIVATE mcp_transport_probe)
+  add_test(NAME transport-prototype COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/scripts/probe_client.py" --server $<TARGET_FILE:transport_probe>)
+  set_tests_properties(transport-prototype PROPERTIES TIMEOUT 30)
+endif()

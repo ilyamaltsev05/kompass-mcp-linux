@@ -6,3 +6,4 @@ cmake==3.31.6
 ninja==1.11.1.4
 clang-format==19.1.7
 clang-tidy==19.1.0
+mcp==1.26.0
