@@ -1,0 +1,93 @@
+{
+  "name": "export_drawing",
+  "description": "Экспортировать документ в PNG; вернуть метаданные и изображение MCP-клиенту.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "format": {
+        "const": "png"
+      },
+      "width": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8192
+      },
+      "height": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8192
+      },
+      "dpi": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2400
+      },
+      "background": {
+        "enum": [
+          "white",
+          "transparent"
+        ]
+      },
+      "path": {
+        "type": "string",
+        "minLength": 1
+      },
+      "overwrite": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "document_id",
+      "format",
+      "width",
+      "height"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "format": {
+        "const": "png"
+      },
+      "mime_type": {
+        "const": "image/png"
+      },
+      "width": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8192
+      },
+      "height": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8192
+      },
+      "path": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "document_id",
+      "format",
+      "mime_type",
+      "width",
+      "height",
+      "path"
+    ],
+    "additionalProperties": false
+  }
+}
