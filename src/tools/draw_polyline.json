@@ -1,0 +1,204 @@
+{
+  "name": "draw_polyline",
+  "description": "Построить отрезок или полилинию; вернуть ID всех объектов и сведения о частичном отказе.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "points": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 2
+      },
+      "closed": {
+        "type": "boolean"
+      },
+      "line_style": {
+        "enum": [
+          "solid",
+          "thin",
+          "dashed",
+          "center"
+        ]
+      }
+    },
+    "required": [
+      "document_id",
+      "points",
+      "closed",
+      "line_style"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "objects": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "const": "polyline"
+                },
+                "geometry": {
+                  "type": "object",
+                  "properties": {
+                    "points": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 2
+                    },
+                    "closed": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "points",
+                    "closed"
+                  ],
+                  "additionalProperties": false
+                },
+                "line_style": {
+                  "enum": [
+                    "solid",
+                    "thin",
+                    "dashed",
+                    "center"
+                  ]
+                }
+              },
+              "required": [
+                "object_id",
+                "type",
+                "geometry",
+                "line_style"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "const": "line"
+                },
+                "geometry": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "end": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ],
+                  "additionalProperties": false
+                },
+                "line_style": {
+                  "enum": [
+                    "solid",
+                    "thin",
+                    "dashed",
+                    "center"
+                  ]
+                }
+              },
+              "required": [
+                "object_id",
+                "type",
+                "geometry",
+                "line_style"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "document_id",
+      "objects"
+    ],
+    "additionalProperties": false
+  }
+}
