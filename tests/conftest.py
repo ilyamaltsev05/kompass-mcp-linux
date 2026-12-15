@@ -7,6 +7,7 @@ import pytest
 
 def pytest_addoption(parser):
     parser.addoption("--driver", required=True)
+    parser.addoption("--rpc-driver")
 
 
 @pytest.fixture

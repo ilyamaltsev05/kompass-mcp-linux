@@ -52,7 +52,8 @@ if(BUILD_TESTING)
   target_link_libraries(core_tests PRIVATE kompass_tools)
   add_test(NAME core COMMAND core_tests)
   add_test(NAME tools COMMAND "${Python3_EXECUTABLE}" -m pytest -q
-    "${CMAKE_CURRENT_SOURCE_DIR}/tests" --driver=$<TARGET_FILE:tool_test_driver>)
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests" --driver=$<TARGET_FILE:tool_test_driver>
+    --rpc-driver=$<TARGET_FILE:server_test_driver>)
 endif()
 
 # Selected transport libraries (#28): no MCP SDK or SDK-specific CAD code here.
@@ -80,3 +81,9 @@ endif()
 add_executable(kompass_mcp src/mcp/main.cpp)
 target_link_libraries(kompass_mcp PRIVATE kompass_http)
 target_compile_options(kompass_mcp PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
+if(BUILD_TESTING)
+  add_executable(server_test_driver tests/server_driver.cpp)
+  target_link_libraries(server_test_driver PRIVATE kompass_tools)
+  target_compile_options(server_test_driver PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
