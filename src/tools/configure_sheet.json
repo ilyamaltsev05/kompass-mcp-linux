@@ -1,0 +1,142 @@
+{
+  "name": "configure_sheet",
+  "description": "Настроить лист A4/A3, оформление, масштаб и положение рабочего вида до построения.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "format": {
+        "enum": [
+          "A4",
+          "A3"
+        ]
+      },
+      "orientation": {
+        "enum": [
+          "portrait",
+          "landscape"
+        ]
+      },
+      "layout_style": {
+        "type": "string",
+        "minLength": 1
+      },
+      "scale": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "view_position": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "document_id",
+      "format",
+      "orientation",
+      "layout_style",
+      "scale",
+      "view_position"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "sheet": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "enum": [
+              "A4",
+              "A3"
+            ]
+          },
+          "orientation": {
+            "enum": [
+              "portrait",
+              "landscape"
+            ]
+          },
+          "layout_style": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "format",
+          "orientation",
+          "layout_style"
+        ],
+        "additionalProperties": false
+      },
+      "view": {
+        "type": "object",
+        "properties": {
+          "view_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scale": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "view_id",
+          "layer_id",
+          "scale",
+          "position"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "document_id",
+      "sheet",
+      "view"
+    ],
+    "additionalProperties": false
+  }
+}
