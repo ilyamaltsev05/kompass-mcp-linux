@@ -1,0 +1,47 @@
+@startuml
+allowmixing
+top to bottom direction
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 16
+skinparam defaultFontColor #0F172A
+skinparam dpi 160
+skinparam padding 14
+skinparam nodesep 65
+skinparam ranksep 65
+skinparam roundcorner 10
+skinparam ArrowColor #64748B
+skinparam ArrowThickness 1.5
+skinparam ArrowFontSize 14
+skinparam componentBackgroundColor #EFF6FF
+skinparam componentBorderColor #94A3B8
+skinparam classBackgroundColor #FFFFFF
+skinparam classHeaderBackgroundColor #EFF6FF
+skinparam classBorderColor #94A3B8
+skinparam classFontSize 18
+skinparam classAttributeFontSize 15
+skinparam classAttributeFontColor #334155
+hide circle
+hide empty members
+
+component "MCP Server" as Server
+
+abstract class ITool {
+  - name : String
+  - description : String
+  - inputSchema : JSON Schema
+  - outputSchema : JSON Schema
+  --
+  + describe() : ToolDescription
+  {abstract} + execute(input: JSON) : JSON
+}
+
+class DrawCircleTool
+class DocumentSaveTool
+
+Server "1" *-- "0..*" ITool : tools
+ITool <|-- DrawCircleTool
+ITool <|-- DocumentSaveTool
+@enduml
