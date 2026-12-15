@@ -76,3 +76,7 @@ if(BUILD_TESTING)
     "${CMAKE_CURRENT_SOURCE_DIR}/scripts/probe_client.py" --server $<TARGET_FILE:transport_probe>)
   set_tests_properties(transport-prototype PROPERTIES TIMEOUT 30)
 endif()
+
+add_executable(kompass_mcp src/mcp/main.cpp)
+target_link_libraries(kompass_mcp PRIVATE kompass_http)
+target_compile_options(kompass_mcp PRIVATE -Wall -Wextra -Wpedantic -Werror)
