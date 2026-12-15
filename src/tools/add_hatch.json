@@ -1,0 +1,129 @@
+{
+  "name": "add_hatch",
+  "description": "Создать штриховку по замкнутым границам из линий, дуг, полилиний и окружностей с отверстиями.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "outer": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "inner": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "angle_deg": {
+        "type": "number"
+      },
+      "spacing": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "required": [
+      "document_id",
+      "outer",
+      "inner",
+      "angle_deg",
+      "spacing"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "objects": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "const": "hatch"
+                },
+                "geometry": {
+                  "type": "object",
+                  "properties": {
+                    "outer": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1
+                    },
+                    "inner": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minItems": 1
+                      }
+                    },
+                    "angle_deg": {
+                      "type": "number"
+                    },
+                    "spacing": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "outer",
+                    "inner",
+                    "angle_deg",
+                    "spacing"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "object_id",
+                "type",
+                "geometry"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "document_id",
+      "objects"
+    ],
+    "additionalProperties": false
+  }
+}
