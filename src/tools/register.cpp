@@ -5,6 +5,7 @@
 #include <kompass/tools/document_open.hpp>
 #include <kompass/tools/document_save.hpp>
 #include <kompass/tools/kompas_status.hpp>
+#include <kompass/tools/object_delete.hpp>
 #include <kompass/tools/objects_list.hpp>
 namespace kompass {
 void register_tools(Server &server, IKompasAdapter &adapter) {
@@ -15,5 +16,6 @@ void register_tools(Server &server, IKompasAdapter &adapter) {
   server.register_tool(std::make_unique<DocumentSaveTool>(adapter));
   server.register_tool(std::make_unique<DocumentCloseTool>(adapter));
   server.register_tool(std::make_unique<ObjectsListTool>(adapter));
+  server.register_tool(std::make_unique<ObjectDeleteTool>(adapter));
 }
 } // namespace kompass

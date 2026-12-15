@@ -1,0 +1,42 @@
+{
+  "name": "object_delete",
+  "description": "Удалить объект своего документа; при зависимостях вернуть DEPENDENCY_EXISTS без удаления.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "object_id": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "document_id",
+      "object_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "deleted_object_id": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "document_id",
+      "deleted_object_id"
+    ],
+    "additionalProperties": false
+  }
+}
