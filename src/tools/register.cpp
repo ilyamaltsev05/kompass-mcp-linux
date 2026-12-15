@@ -1,11 +1,13 @@
 #include <kompass/server.hpp>
 #include <kompass/tools/document_create.hpp>
 #include <kompass/tools/document_info.hpp>
+#include <kompass/tools/document_open.hpp>
 #include <kompass/tools/kompas_status.hpp>
 namespace kompass {
 void register_tools(Server &server, IKompasAdapter &adapter) {
   server.register_tool(std::make_unique<KompasStatusTool>(adapter));
   server.register_tool(std::make_unique<DocumentCreateTool>(adapter));
   server.register_tool(std::make_unique<DocumentInfoTool>(adapter));
+  server.register_tool(std::make_unique<DocumentOpenTool>(adapter));
 }
 } // namespace kompass
