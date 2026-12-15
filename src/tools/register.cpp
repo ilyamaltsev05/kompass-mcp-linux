@@ -1,5 +1,6 @@
 #include <kompass/server.hpp>
 #include <kompass/tools/add_dimension.hpp>
+#include <kompass/tools/add_text.hpp>
 #include <kompass/tools/configure_sheet.hpp>
 #include <kompass/tools/document_close.hpp>
 #include <kompass/tools/document_create.hpp>
@@ -27,5 +28,6 @@ void register_tools(Server &server, IKompasAdapter &adapter) {
   server.register_tool(std::make_unique<DrawArcTool>(adapter));
   server.register_tool(std::make_unique<AddDimensionTool>(adapter));
   server.register_tool(std::make_unique<ConfigureSheetTool>(adapter));
+  server.register_tool(std::make_unique<AddTextTool>(adapter));
 }
 } // namespace kompass
