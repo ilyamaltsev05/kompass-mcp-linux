@@ -14,6 +14,7 @@
 #include <kompass/tools/kompas_status.hpp>
 #include <kompass/tools/object_delete.hpp>
 #include <kompass/tools/objects_list.hpp>
+#include <kompass/tools/set_title_block.hpp>
 namespace kompass {
 void register_tools(Server &server, IKompasAdapter &adapter) {
   server.register_tool(std::make_unique<KompasStatusTool>(adapter));
@@ -31,5 +32,6 @@ void register_tools(Server &server, IKompasAdapter &adapter) {
   server.register_tool(std::make_unique<ConfigureSheetTool>(adapter));
   server.register_tool(std::make_unique<AddTextTool>(adapter));
   server.register_tool(std::make_unique<AddHatchTool>(adapter));
+  server.register_tool(std::make_unique<SetTitleBlockTool>(adapter));
 }
 } // namespace kompass
