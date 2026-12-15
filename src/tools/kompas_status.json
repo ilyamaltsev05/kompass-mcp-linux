@@ -1,0 +1,71 @@
+{
+  "name": "kompas_status",
+  "description": "Состояние подключения к КОМПАС, версия, возможности и открытые документы.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "connected": {
+        "type": "boolean"
+      },
+      "version": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "capabilities": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "documents": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "enum": [
+                "drawing",
+                "fragment"
+              ]
+            }
+          },
+          "required": [
+            "document_id",
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "connected",
+      "version",
+      "reason",
+      "capabilities",
+      "documents"
+    ],
+    "additionalProperties": false
+  }
+}

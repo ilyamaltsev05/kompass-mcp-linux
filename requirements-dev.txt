@@ -1,2 +1,9 @@
-# Repository checks only; these are not server runtime dependencies.
+# Build and test tools; these are not server runtime dependencies.
 pre-commit==4.5.1
+pytest==8.3.5
+jsonschema==4.23.0
+cmake==3.31.6
+ninja==1.11.1.4
+clang-format==19.1.7
+clang-tidy==19.1.0
+mcp==1.26.0

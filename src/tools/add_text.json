@@ -1,0 +1,129 @@
+{
+  "name": "add_text",
+  "description": "Добавить текст UTF-8 по позиции, строке, высоте в мм и углу в градусах.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "position": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1
+      },
+      "height": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "angle_deg": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "document_id",
+      "position",
+      "text",
+      "height",
+      "angle_deg"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "objects": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "const": "text"
+                },
+                "geometry": {
+                  "type": "object",
+                  "properties": {
+                    "position": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "height": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "angle_deg": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "position",
+                    "text",
+                    "height",
+                    "angle_deg"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "object_id",
+                "type",
+                "geometry"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "document_id",
+      "objects"
+    ],
+    "additionalProperties": false
+  }
+}

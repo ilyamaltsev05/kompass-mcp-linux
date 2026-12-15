@@ -1,0 +1,39 @@
+{
+  "name": "document_close",
+  "description": "Закрыть документ; несохранённые изменения требуют discard_changes: true.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "discard_changes": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "document_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "closed": {
+        "const": true
+      }
+    },
+    "required": [
+      "document_id",
+      "closed"
+    ],
+    "additionalProperties": false
+  }
+}

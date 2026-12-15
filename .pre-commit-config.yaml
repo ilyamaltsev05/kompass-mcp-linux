@@ -22,3 +22,12 @@ repos:
     rev: a443f344ff32813837fa49f7aa6cbc478d770e62  # v1.7.9
     hooks:
       - id: actionlint
+
+  - repo: local
+    hooks:
+      - id: clang-format
+        name: Check C++ formatting
+        entry: clang-format --dry-run --Werror
+        language: python
+        additional_dependencies: [clang-format==19.1.7]
+        types_or: [c++, c]
