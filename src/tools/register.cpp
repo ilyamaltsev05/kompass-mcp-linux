@@ -1,4 +1,5 @@
 #include <kompass/server.hpp>
+#include <kompass/tools/document_close.hpp>
 #include <kompass/tools/document_create.hpp>
 #include <kompass/tools/document_info.hpp>
 #include <kompass/tools/document_open.hpp>
@@ -11,5 +12,6 @@ void register_tools(Server &server, IKompasAdapter &adapter) {
   server.register_tool(std::make_unique<DocumentInfoTool>(adapter));
   server.register_tool(std::make_unique<DocumentOpenTool>(adapter));
   server.register_tool(std::make_unique<DocumentSaveTool>(adapter));
+  server.register_tool(std::make_unique<DocumentCloseTool>(adapter));
 }
 } // namespace kompass
