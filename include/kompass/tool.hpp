@@ -9,7 +9,7 @@ using Json = nlohmann::json;
 
 class ToolError : public std::runtime_error {
 public:
-  ToolError(std::string code, std::string message, std::string remedy,
+  ToolError(std::string code, const std::string &message, std::string remedy,
             Json details = Json::object());
   Json as_json() const;
 

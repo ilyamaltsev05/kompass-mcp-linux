@@ -36,3 +36,5 @@ jobs:
         run: cmake --build build --parallel 2
       - name: Run tests without KOMPAS
         run: ctest --test-dir build --output-on-failure
+      - name: Run clang-tidy
+        run: python scripts/check_cpp.py tidy --build-dir build

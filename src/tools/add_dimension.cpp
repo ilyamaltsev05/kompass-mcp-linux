@@ -34,7 +34,7 @@ Json AddDimensionTool::execute(const Json &input) {
                          ? line(input.at("object_id"))
                          : std::pair<Json, Json>{input.at("p1"), input.at("p2")};
       auto [dx, dy] = delta(support.first, support.second);
-      const auto direction = input.at("direction");
+      const auto &direction = input.at("direction");
       value = direction == "horizontal" ? std::abs(dx)
               : direction == "vertical" ? std::abs(dy)
                                         : std::hypot(dx, dy);

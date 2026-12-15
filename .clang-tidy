@@ -1,0 +1,11 @@
+Checks: >-
+  -*,
+  clang-analyzer-*,
+  bugprone-integer-division,
+  bugprone-use-after-move,
+  bugprone-sizeof-expression,
+  bugprone-narrowing-conversions,
+  performance-*
+WarningsAsErrors: '*'
+HeaderFilterRegex: '(^|/)(include/kompass|src/(core|mcp|tools)|tests|prototypes)/'
+SystemHeaders: false

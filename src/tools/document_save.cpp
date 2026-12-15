@@ -11,7 +11,7 @@ Json DocumentSaveTool::execute(const Json &input) {
   return run(input, [&]() -> Json {
     auto doc = document(input, true);
     auto args = input;
-    const auto current = doc.at("path");
+    const auto &current = doc.at("path");
     if (!input.contains("path") && current.is_null())
       invalid("Для нового документа требуется path.");
     const auto target = checked_path(input.contains("path") ? input.at("path").get<std::string>()

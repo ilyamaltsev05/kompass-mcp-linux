@@ -4,8 +4,8 @@
 #include <utility>
 
 namespace kompass {
-ToolError::ToolError(std::string code, std::string message, std::string remedy, Json details)
-    : std::runtime_error(std::move(message)), code_(std::move(code)), remedy_(std::move(remedy)),
+ToolError::ToolError(std::string code, const std::string &message, std::string remedy, Json details)
+    : std::runtime_error(message), code_(std::move(code)), remedy_(std::move(remedy)),
       details_(std::move(details)) {}
 Json ToolError::as_json() const {
   return {{"code", code_}, {"message", what()}, {"remedy", remedy_}, {"details", details_}};
