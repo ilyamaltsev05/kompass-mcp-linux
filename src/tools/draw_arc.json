@@ -1,0 +1,167 @@
+{
+  "name": "draw_arc",
+  "description": "Построить дугу; положительный sweep_angle_deg направлен против часовой стрелки, модуль меньше 360.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "center": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      },
+      "radius": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "start_angle_deg": {
+        "type": "number"
+      },
+      "sweep_angle_deg": {
+        "oneOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "exclusiveMaximum": 360
+          },
+          {
+            "type": "number",
+            "exclusiveMinimum": -360,
+            "exclusiveMaximum": 0
+          }
+        ]
+      },
+      "line_style": {
+        "enum": [
+          "solid",
+          "thin",
+          "dashed",
+          "center"
+        ]
+      }
+    },
+    "required": [
+      "document_id",
+      "center",
+      "radius",
+      "start_angle_deg",
+      "sweep_angle_deg",
+      "line_style"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "document_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "objects": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "object_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "const": "arc"
+                },
+                "geometry": {
+                  "type": "object",
+                  "properties": {
+                    "center": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "start_angle_deg": {
+                      "type": "number"
+                    },
+                    "sweep_angle_deg": {
+                      "oneOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "exclusiveMaximum": 360
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": -360,
+                          "exclusiveMaximum": 0
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "center",
+                    "radius",
+                    "start_angle_deg",
+                    "sweep_angle_deg"
+                  ],
+                  "additionalProperties": false
+                },
+                "line_style": {
+                  "enum": [
+                    "solid",
+                    "thin",
+                    "dashed",
+                    "center"
+                  ]
+                }
+              },
+              "required": [
+                "object_id",
+                "type",
+                "geometry",
+                "line_style"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "document_id",
+      "objects"
+    ],
+    "additionalProperties": false
+  }
+}

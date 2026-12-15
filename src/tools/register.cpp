@@ -4,6 +4,7 @@
 #include <kompass/tools/document_info.hpp>
 #include <kompass/tools/document_open.hpp>
 #include <kompass/tools/document_save.hpp>
+#include <kompass/tools/draw_arc.hpp>
 #include <kompass/tools/draw_circle.hpp>
 #include <kompass/tools/draw_polyline.hpp>
 #include <kompass/tools/kompas_status.hpp>
@@ -21,5 +22,6 @@ void register_tools(Server &server, IKompasAdapter &adapter) {
   server.register_tool(std::make_unique<ObjectDeleteTool>(adapter));
   server.register_tool(std::make_unique<DrawCircleTool>(adapter));
   server.register_tool(std::make_unique<DrawPolylineTool>(adapter));
+  server.register_tool(std::make_unique<DrawArcTool>(adapter));
 }
 } // namespace kompass
